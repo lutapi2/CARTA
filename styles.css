@@ -1,0 +1,195 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  background: #f3e5d5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Preloader */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #f3e5d5;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-card {
+  width: min(72vw, 220px);
+  text-align: center;
+}
+
+.preloader-seal {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, #c92424, #9f1414 70%);
+  color: #f9d9c8;
+  font-family: "Georgia", serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  box-shadow: 0 6px 16px rgba(159, 20, 20, 0.32);
+}
+
+.preloader-bar-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(120, 74, 42, 0.16);
+  overflow: hidden;
+}
+
+.preloader-bar-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: #9f1414;
+  transition: width 0.1s linear;
+}
+
+/* Scroll stage */
+.scroll-stage {
+  position: relative;
+  width: 100%;
+  height: 620vh;
+}
+
+.sticky-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#envelope-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Innovative & romantic aurora + particle backdrop behind the sheet */
+.romantic-backdrop {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(235, 92, 128, 0.55), transparent 48%),
+    radial-gradient(circle at 82% 24%, rgba(246, 168, 126, 0.45), transparent 46%),
+    radial-gradient(circle at 50% 82%, rgba(186, 40, 82, 0.62), transparent 55%),
+    linear-gradient(135deg, #240914 0%, #4d1227 42%, #7a1f3d 74%, #360c1b 100%);
+  background-size: 150% 150%;
+  animation: auroraShift 12s ease-in-out infinite alternate;
+}
+
+.romantic-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  background:
+    radial-gradient(circle at 30% 60%, rgba(255, 190, 165, 0.22), transparent 45%),
+    radial-gradient(circle at 72% 45%, rgba(255, 110, 150, 0.25), transparent 48%);
+  animation: auroraBreathe 7s ease-in-out infinite alternate;
+}
+
+#romantic-bg-canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Word-style letter sheet with dotted borders */
+.letter-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 4vw, 48px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(36px) scale(0.92);
+  will-change: opacity, transform;
+}
+
+.word-sheet {
+  width: min(86vw, 560px);
+  height: min(82vh, 720px);
+  background: #fffdfb;
+  border: 2px dotted #bfa48b;
+  border-radius: 4px;
+  padding: clamp(14px, 2.6vw, 28px);
+  box-shadow:
+    0 28px 70px rgba(18, 4, 10, 0.52),
+    0 0 40px rgba(255, 176, 194, 0.24);
+  display: flex;
+}
+
+.word-sheet-dotted {
+  flex: 1;
+  border: 2px dotted #cbb29a;
+  padding: clamp(24px, 4.5vw, 52px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #ffffff 0%, #fdf9f5 100%);
+}
+
+.romantic-text {
+  font-family: "Great Vibes", "Brush Script MT", "Segoe Script", cursive;
+  font-size: clamp(2.5rem, 5.5vw, 4.3rem);
+  line-height: 1.35;
+  color: #6b0f26;
+  text-align: center;
+  letter-spacing: 0.02em;
+  min-height: 1.4em;
+  word-break: break-word;
+}
+
+@keyframes auroraShift {
+  0% {
+    background-position: 0% 25%;
+  }
+  100% {
+    background-position: 100% 75%;
+  }
+}
+
+@keyframes auroraBreathe {
+  0% {
+    transform: scale(1) translate(0, 0);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.08) translate(1%, -1.5%);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .romantic-backdrop,
+  .romantic-backdrop::before {
+    animation: none;
+  }
+}
