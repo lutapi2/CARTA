@@ -3,14 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sobre con Sello de Lacre</title>
+  <title>Para ti · Carta, Cosmos y Jardín</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Para ti · Carta, Cosmos y Jardín" />
+  <meta property="og:description" content="Una carta sellada con lacre, un viaje por el cosmos y un jardín nocturno para ti." />
+  <meta property="og:image" content="assets/envelope_source.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body>
   <div id="preloader" class="preloader" aria-live="polite">
@@ -24,11 +29,6 @@
 
   <main id="scroll-stage" class="scroll-stage">
     <div class="sticky-viewport">
-      <canvas
-        id="envelope-canvas"
-        aria-label="Sobre sellado con lacre rojo abriéndose completamente"
-      ></canvas>
-
       <div id="romantic-backdrop" class="romantic-backdrop" aria-hidden="true">
         <canvas id="romantic-bg-canvas"></canvas>
       </div>
@@ -37,12 +37,197 @@
         <article class="word-sheet">
           <div class="word-sheet-dotted">
             <p id="romantic-text" class="romantic-text"></p>
+            <p id="letter-signature" class="letter-signature"></p>
           </div>
         </article>
       </div>
+
+      <canvas
+        id="envelope-canvas"
+        aria-label="Sobre sellado con lacre rojo abriéndose completamente"
+      ></canvas>
+
+      <button
+        type="button"
+        id="scroll-hint"
+        class="scroll-hint"
+        aria-label="Desliza o haz clic para abrir el sobre"
+      >
+        <span class="scroll-hint-text">Desliza para abrir</span>
+        <svg class="scroll-hint-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M5 12l7 7 7-7" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        id="space-launch-btn"
+        class="space-launch-btn"
+        aria-label="Iniciar viaje espacial de 10 segundos"
+      >
+        <span>Explorar el cosmos (10s)</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M5 12l7 7 7-7" />
+        </svg>
+      </button>
     </div>
   </main>
 
-  <script src="app.js"></script>
+  <section id="space-stage" class="space-stage" aria-label="Viaje espacial astronómico">
+    <div id="space-viewport" class="space-viewport" aria-hidden="true">
+      <canvas id="space-canvas"></canvas>
+
+      <div class="space-hud">
+        <div id="space-card-saturn" class="space-card space-card--right">
+          <span class="space-card-eyebrow">Sistema Solar · 1,200 millones km</span>
+          <h2 class="space-card-title">Anillos de Saturno</h2>
+          <p class="space-card-body">
+            Compuestos en un 99% por hielo de agua casi puro. Aunque se extienden por más de 280,000 km, su grosor promedio es de apenas 10 a 30 metros.
+          </p>
+        </div>
+
+        <div id="space-card-pillars" class="space-card space-card--left">
+          <span class="space-card-eyebrow">Nebulosa del Águila · 6,500 años luz</span>
+          <h2 class="space-card-title">Pilares de la Creación</h2>
+          <p class="space-card-body">
+            Columnas de gas y polvo ionizado de varios años luz de altura donde la gravedad condensa nubes interestelares para dar vida a nuevas estrellas.
+          </p>
+        </div>
+
+        <div id="space-card-blackhole" class="space-card space-card--bottom">
+          <span class="space-card-eyebrow">Horizonte de Sucesos · Lente Gravitacional</span>
+          <h2 class="space-card-title">Agujero Negro Supermasivo</h2>
+          <p class="space-card-body">
+            Su gravedad extrema curva la luz del disco de acreción dorado a su alrededor y ralentiza el paso del tiempo cerca del horizonte.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="flowers-stage" class="flowers-stage" aria-label="Jardín interactivo de flores">
+    <div id="flowers-viewport" class="flowers-viewport" aria-hidden="true">
+      <canvas id="flowers-bg-canvas" aria-hidden="true"></canvas>
+
+      <header class="flowers-header">
+        <span class="flowers-eyebrow">Jardín Nocturno</span>
+        <h2 class="flowers-title">Elige una flor para acercarte</h2>
+      </header>
+
+      <div class="flowers-grid" role="list">
+        <button type="button" class="flower-option" data-flower="rose" role="listitem">
+          <div class="flower-option-media">
+            <img src="assets/flowers/rose.jpg" alt="Rosa roja aterciopelada" />
+          </div>
+          <span class="flower-option-name">Rosa</span>
+        </button>
+
+        <button type="button" class="flower-option" data-flower="tulip" role="listitem">
+          <div class="flower-option-media">
+            <img src="assets/flowers/tulip.jpg" alt="Tulipán coral" />
+          </div>
+          <span class="flower-option-name">Tulipán</span>
+        </button>
+
+        <button type="button" class="flower-option" data-flower="lily" role="listitem">
+          <div class="flower-option-media">
+            <img src="assets/flowers/lily.jpg" alt="Lirio blanco y dorado" />
+          </div>
+          <span class="flower-option-name">Lirio</span>
+        </button>
+      </div>
+
+      <div id="flower-closeup" class="flower-closeup" aria-hidden="true">
+        <div class="flower-closeup-hero">
+          <div id="flower-closeup-media" class="flower-closeup-media">
+            <img id="flower-closeup-img" src="" alt="" />
+          </div>
+          <div class="flower-closeup-info">
+            <span id="flower-closeup-eyebrow" class="flower-closeup-eyebrow"></span>
+            <h3 id="flower-closeup-title" class="flower-closeup-title"></h3>
+            <p id="flower-closeup-desc" class="flower-closeup-desc"></p>
+            <p id="flower-closeup-personal" class="flower-closeup-personal"></p>
+            <div class="flower-closeup-actions">
+              <button type="button" id="flower-back-btn" class="flower-back-btn">
+                ← Elegir otra flor
+              </button>
+              <button type="button" id="flower-restart-btn" class="flower-back-btn flower-back-btn--ghost">
+                Volver al inicio
+              </button>
+            </div>
+            <p class="lily-scroll-cue" aria-hidden="true">Desliza hacia abajo ↓</p>
+          </div>
+        </div>
+
+        <div id="lily-extra" class="lily-extra">
+          <figure class="final-photo-frame">
+            <img src="assets/portrait.jpg" alt="Foto especial" class="final-photo-img" />
+            <figcaption id="final-photo-caption" class="final-photo-caption">
+              Entre todas las flores y estrellas, mi lugar favorito siempre serás tú.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="web-stage" class="web-stage" aria-hidden="true">
+    <div id="web-backdrop" class="web-backdrop"></div>
+    <canvas id="web-canvas" class="web-canvas" hidden></canvas>
+  </div>
+
+  <section id="next-stage" class="next-stage" aria-label="Escena cómic con Gwen y pergamino">
+    <div id="comic-viewport" class="comic-viewport" aria-hidden="true">
+      <div class="comic-panel">
+        <div class="comic-halftone" aria-hidden="true"></div>
+        <div class="comic-speedlines" aria-hidden="true"></div>
+
+        <div id="comic-sfx" class="comic-sfx" aria-hidden="true">THWIP!</div>
+
+        <div id="comic-stage-layout" class="comic-stage-layout">
+          <div id="gwen-wrap" class="gwen-wrap">
+            <img
+              id="gwen-figure"
+              class="gwen-figure"
+              src="assets/gwen_comic.png"
+              alt="Spider-Gwen estilo cómic sosteniendo una telaraña"
+            />
+            <span id="gwen-web-emitter" class="gwen-web-emitter" aria-hidden="true"></span>
+          </div>
+
+          <!-- Pergamino scroll that unrolls from Gwen's hands -->
+          <div id="pergamino" class="pergamino" aria-hidden="true">
+            <div class="pergamino-rod pergamino-rod--top">
+              <span class="pergamino-cap pergamino-cap--left"></span>
+              <span class="pergamino-cap pergamino-cap--right"></span>
+            </div>
+
+            <div id="pergamino-body" class="pergamino-body">
+              <div class="pergamino-paper">
+                <p id="pergamino-text" class="pergamino-text">TE AMO, te amo con toda mi alma y todo lo que soy, no hay nada en este mundo que me pidas que no te daría, y si me fuera posible dar la vida por ti, no habría porque pensarlo, porque lo vales TODO, y no hay nada de ti que no esté bien, y te podría decir porqué, eres inteligente, amorosa, amable, paciente, bondadosa, respetuosa, sociable, humilde, risueña, atenta, alegre, soñadora, noble, divertida, generosa, radiante y mucho pero muchísimo mas, que seguramente no me alcanzaría esta carta para decirte todo lo que significas para mi, y también quiero que sepas que no me gusta verte acomplejada por las cosas que dicen sobre ti o como te hacen sentir los demás, porque tienes a muchas personas que te aman y te quieren tal como eres, que no cambiarían nada de ti, porque significas mucho para ellas, y si algún día dices que odias algo sobre ti, yo te diré diez que amo de ti, porque no importan lo que digan los demás porque para tu familia, las personas que quieren, y para mi eres Única en el mundo.
+
+Te dejo todo lo que siento en esta carta, mi amor, mi sinceridad, mi humildad, mi cariño y mis buenos deseos en este día especial para ti, por amor y respeto a ti, no tocaré mas el tema de que te amo, creo que ya no queda ninguna duda acerca de como me siento hacia a ti, y no quisiera incomodarte hablando mas de esto, solo quiero decirte que seas feliz todos los días, ya que no me haría mas feliz ver que tu lo fueras.</p>
+                <p id="pergamino-signature" class="pergamino-signature">Feliz Cumpleaños Princesa</p>
+              </div>
+            </div>
+
+            <div id="pergamino-rod-bottom" class="pergamino-rod pergamino-rod--bottom">
+              <span class="pergamino-cap pergamino-cap--left"></span>
+              <span class="pergamino-cap pergamino-cap--right"></span>
+            </div>
+          </div>
+        </div>
+
+        <p id="comic-scroll-cue" class="comic-scroll-cue" aria-hidden="true">
+          Sigue bajando para desplegar la carta ↓
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js?v=11"></script>
+  <script src="space.js?v=10"></script>
+  <script src="flowers.js?v=11"></script>
+  <script src="web-transition.js?v=4"></script>
 </body>
 </html>

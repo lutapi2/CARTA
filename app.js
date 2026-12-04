@@ -1,10 +1,19 @@
 (() => {
   const TOTAL_FRAMES = 60;
   const FRAME_DIR = "frames";
-  const FULL_TEXT = "Texto de ejemplo";
+  const FULL_TEXT = `Hola Dios te bendiga, Keren, espero estés bien, esta es una pequeña carta de cosas que no te dije pero siento que debería ser sincero y abrirme contigo. Primeramente quería desearte un feliz cumpleaños, le pido a Dios que te siga bendiciendo y que te permita cumplir muchos años mas, que puedas cumplir tus sueños y tus metas, que Él Señor sea cuidándote y guardándote de todo mal, que Él sea tu guía y tu apoyo cada día, y que Él sea dándote mucha felicidad y alegria todos los días, y aun mas importante que te tenga siempre en sus manos y que sea cumpliendo el propósito que tiene para tu vida, es lo que más anhela mi corazón en este día para ti.
+
+Le doy muchas gracias a Dios por permitirme haberte conocido, que la verdad las palabras no me alcanzarían para agradecerle por lo lindo que haces mi vida, se que no soy mucho de expresarme tanto pero quiero decirte todo lo que siento por ti en esta carta.
+
+Aun recuerdo cuándo nos conocimos, fueron días alegres que no olvidaré, en los que conversamos, reímos, jugamos, vimos películas, la verdad no esperaba encariñarme contigo en tan poco tiempo, no soy mucho de eso pero aun no comprendo como pasó, seguramente fue tu hermosa manera de ser, que fue lo que me marcó completamente y fui muy feliz todos esos días, hasta que al final te tocó irte, pero comprendo que así tenía que ser y tenía que aceptarlo, aun así le agradezco a Dios por todos esos días que estuviste ahí, no podría haber deseado más que eso.
+
+Después paso el tiempo y nos encontramos de nuevo en el campamento, pero por motivos y cosas de la vida no pudimos coincidir, y ya más adelante viaje para verte de nuevo en el encuentro, esta vez si pues estuve más feliz porque aja, hablamos, compartimos, no fue tanto como hubiera querido, pero contento con el tiempo que pase contigo que es lo que mas valoro siempre, y aun mas ese abrazo que lo recuerdo con mucho cariño.
+
+Y bueno, esta vez que estuve allá en Sahagun, me alegró demasiado verlos a ustedes, a tus padres, a tus hermanos y especialmente a ti, que ya te extrañaba, ame cada momento que pude pasar junto a ti, en la iglesia, en casa, en las salidas, en todo. Y pues también siento no haber estado al 100% para ti, por no haber estado a la altura de lo que esperabas de mi, ya que pues debí haber platicado más contigo, haberte sacado una sonrisa y hacerte mucho mas feliz, pero lo lamento de verdad, y tratare la forma de que no vuelva a pasar, porque`;
+  const LETTER_SIGNATURE = "Pero antes de decirlo, vamos a dar un paseo";
 
   const canvas = document.getElementById("envelope-canvas");
-  const ctx = canvas.getContext("2d", { alpha: false });
+  const ctx = canvas.getContext("2d", { alpha: true });
 
   const romanticBackdrop = document.getElementById("romantic-backdrop");
   const bgCanvas = document.getElementById("romantic-bg-canvas");
@@ -13,9 +22,15 @@
   const preloader = document.getElementById("preloader");
   const preloaderBar = document.getElementById("preloader-bar");
   const scrollStage = document.getElementById("scroll-stage");
+  const scrollHint = document.getElementById("scroll-hint");
 
   const letterOverlay = document.getElementById("letter-overlay");
+  const wordSheetDotted = document.querySelector(".word-sheet-dotted");
   const romanticTextEl = document.getElementById("romantic-text");
+  const signatureEl = document.getElementById("letter-signature");
+  if (signatureEl && LETTER_SIGNATURE) {
+    signatureEl.textContent = LETTER_SIGNATURE;
+  }
 
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
@@ -34,6 +49,30 @@
   let pointerX = 0.5;
   let pointerY = 0.5;
 
+  // Pre-rendered radial glow sprites to avoid creating gradients every frame
+  const SPRITE_SIZE = 128;
+  function createParticleSprite(hue) {
+    const off = document.createElement("canvas");
+    off.width = SPRITE_SIZE;
+    off.height = SPRITE_SIZE;
+    const octx = off.getContext("2d");
+    const half = SPRITE_SIZE * 0.5;
+    const grad = octx.createRadialGradient(half, half, 0, half, half, half);
+    grad.addColorStop(0, `rgba(${hue}, 1)`);
+    grad.addColorStop(0.55, `rgba(${hue}, 0.4)`);
+    grad.addColorStop(1, `rgba(${hue}, 0)`);
+    octx.fillStyle = grad;
+    octx.beginPath();
+    octx.arc(half, half, half, 0, Math.PI * 2);
+    octx.fill();
+    return off;
+  }
+
+  const particleSprites = {
+    pink: createParticleSprite("255, 198, 212"),
+    gold: createParticleSprite("255, 222, 185"),
+  };
+
   // Soft glowing bokeh & rose-gold ember particles behind the letter sheet
   const PARTICLE_COUNT = 34;
   const particles = Array.from({ length: PARTICLE_COUNT }, (_, idx) => {
@@ -46,13 +85,13 @@
       vx: (Math.random() - 0.5) * 0.00018,
       phase: Math.random() * Math.PI * 2,
       alpha: isBokeh ? 0.08 + Math.random() * 0.14 : 0.35 + Math.random() * 0.45,
-      hue: idx % 2 === 0 ? "255, 198, 212" : "255, 222, 185",
+      sprite: idx % 2 === 0 ? particleSprites.pink : particleSprites.gold,
       isBokeh,
     };
   });
 
   function frameSrc(index) {
-    return `${FRAME_DIR}/frame_${String(index).padStart(3, "0")}.webp`;
+    return `${FRAME_DIR}/frame_${String(index).padStart(3, "0")}.webp?v=2`;
   }
 
   function clamp01(v) {
@@ -90,6 +129,7 @@
     const dx = (cw - dw) * 0.5;
     const dy = (ch - dh) * 0.5;
 
+    ctx.clearRect(0, 0, cw, ch);
     ctx.drawImage(img, dx, dy, dw, dh);
   }
 
@@ -109,8 +149,17 @@
     return clamp01(raw);
   }
 
+  let bgCleared = true;
+
   function renderParticles(now) {
-    if (backdropOpacity <= 0.01) return;
+    if (backdropOpacity <= 0.01) {
+      if (!bgCleared) {
+        bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+        bgCleared = true;
+      }
+      return;
+    }
+    bgCleared = false;
     const w = bgCanvas.width;
     const h = bgCanvas.height;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -134,51 +183,63 @@
       const cy = p.y * h + pyOffset * depth;
       const radius = p.r * dpr;
       const pulse = 0.8 + 0.2 * Math.sin(now * 0.0018 + p.phase);
-      const a = p.alpha * pulse;
 
-      const grad = bgCtx.createRadialGradient(cx, cy, 0, cx, cy, radius);
-      grad.addColorStop(0, `rgba(${p.hue}, ${a})`);
-      grad.addColorStop(0.55, `rgba(${p.hue}, ${a * 0.4})`);
-      grad.addColorStop(1, `rgba(${p.hue}, 0)`);
-
-      bgCtx.fillStyle = grad;
-      bgCtx.beginPath();
-      bgCtx.arc(cx, cy, radius, 0, Math.PI * 2);
-      bgCtx.fill();
+      bgCtx.globalAlpha = p.alpha * pulse;
+      bgCtx.drawImage(p.sprite, cx - radius, cy - radius, radius * 2, radius * 2);
     }
+    bgCtx.globalAlpha = 1;
   }
 
   function updateLetterAndText(progress) {
-    // Envelope opens across 0.00 -> 0.56
-    const envProgress = clamp01(progress / 0.56);
+    if (scrollHint) {
+      scrollHint.classList.toggle("is-hidden", progress > 0.02);
+    }
+
+    // Envelope opens 100% across 0.00 -> 0.58
+    const envProgress = clamp01(progress / 0.58);
     const frameIndex = Math.min(
       TOTAL_FRAMES - 1,
       Math.max(0, Math.round(envProgress * (TOTAL_FRAMES - 1)))
     );
     drawFrame(frameIndex);
 
-    // Romantic aurora + particles backdrop fades in behind the letter (0.44 -> 0.66)
-    backdropOpacity = easeOutCubic((progress - 0.44) / 0.22);
-    romanticBackdrop.style.opacity = backdropOpacity.toFixed(4);
+    // Romantic backdrop & letter sit behind the envelope so they appear as the flaps open
+    backdropOpacity = progress > 0.01 ? 1 : 0;
+    romanticBackdrop.style.opacity = String(backdropOpacity);
 
-    // Word-style dotted letter sheet appears across 0.48 -> 0.68
-    const sheetT = easeOutCubic((progress - 0.48) / 0.20);
-    letterOverlay.style.opacity = String(sheetT);
-    const ty = (1 - sheetT) * 36;
-    const sc = 0.92 + sheetT * 0.08;
-    letterOverlay.style.transform = `translateY(${ty.toFixed(2)}px) scale(${sc.toFixed(4)})`;
-    letterOverlay.setAttribute("aria-hidden", sheetT < 0.05 ? "true" : "false");
+    const sheetT = easeOutCubic(progress / 0.52);
+    letterOverlay.style.opacity = String(progress > 0.01 ? Math.max(0.45, sheetT) : 0);
+    const sc = 0.88 + sheetT * 0.12;
+    letterOverlay.style.transform = `scale(${sc.toFixed(4)})`;
+    letterOverlay.classList.toggle("is-interactive", progress >= 0.56);
+    letterOverlay.setAttribute("aria-hidden", progress < 0.05 ? "true" : "false");
 
-    // Romantic text ("Texto de ejemplo") reveals progressively across 0.68 -> 0.96
-    const textT = clamp01((progress - 0.68) / 0.28);
+    // Romantic text reveals progressively once the envelope is mostly/fully open (0.56 -> 0.95)
+    const textT = clamp01((progress - 0.56) / 0.39);
     const charCount = Math.round(textT * FULL_TEXT.length);
     if (charCount !== lastCharCount) {
       romanticTextEl.textContent = FULL_TEXT.slice(0, charCount);
       lastCharCount = charCount;
+      if (wordSheetDotted && charCount > 0 && charCount < FULL_TEXT.length) {
+        wordSheetDotted.scrollTop = wordSheetDotted.scrollHeight;
+      }
+    }
+
+    if (signatureEl && LETTER_SIGNATURE) {
+      signatureEl.classList.toggle("is-visible", progress >= 0.95);
+      if (progress >= 0.95 && wordSheetDotted && lastCharCount === FULL_TEXT.length) {
+        wordSheetDotted.scrollTop = wordSheetDotted.scrollHeight;
+      }
     }
   }
 
+  let rafId = null;
+
   function renderLoop(now) {
+    if (document.hidden) {
+      rafId = null;
+      return;
+    }
     if (isReady) {
       const diff = targetProgress - currentProgress;
       if (Math.abs(diff) < 0.0006) {
@@ -190,7 +251,23 @@
       renderParticles(now || 0);
     }
 
-    requestAnimationFrame(renderLoop);
+    rafId = requestAnimationFrame(renderLoop);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && rafId === null) {
+      rafId = requestAnimationFrame(renderLoop);
+    }
+  });
+
+  if (scrollHint) {
+    scrollHint.addEventListener("click", () => {
+      const maxScroll = Math.max(1, scrollStage.offsetHeight - window.innerHeight);
+      window.scrollTo({
+        top: scrollStage.offsetTop + maxScroll,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+    });
   }
 
   function onScroll() {
@@ -255,5 +332,5 @@
 
   resizeCanvas();
   preloadFrames();
-  requestAnimationFrame(renderLoop);
+  rafId = requestAnimationFrame(renderLoop);
 })();

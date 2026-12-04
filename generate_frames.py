@@ -10,9 +10,7 @@ from pathlib import Path
 import math
 from PIL import Image, ImageDraw, ImageFilter, ImageChops, ImageEnhance
 
-SRC_IMAGE = Path(
-    r"C:\Users\lucta\.gemini\antigravity\brain\d7223c8d-714b-43f1-bde1-277e65da0b5a\.user_uploaded\media_1796267437218_3cf4a8ca.jpg"
-)
+SRC_IMAGE = Path(__file__).parent / "assets" / "envelope_source.jpg"
 OUT_DIR = Path(__file__).parent / "frames"
 
 TARGET_W = 1080
@@ -246,7 +244,6 @@ def main():
     seal_rgba, seal_bbox = extract_wax_seal(base_rgb)
     masks = build_flap_masks(TARGET_W, TARGET_H)
     clean_body = build_clean_bottom_body(base_rgb, seal_bbox)
-    interior_bg = build_full_interior(paper_tex)
 
     # Extract each of the 4 flaps cleanly
     top_flap = base_rgb.convert("RGBA")
@@ -272,7 +269,7 @@ def main():
         p = i / (NUM_FRAMES - 1)
 
         if i == 0:
-            frame_rgb = base_rgb.copy()
+            frame_out = base_rgb.convert("RGBA")
         else:
             # 0.00 -> 0.24: Wax seal unpeels
             # 0.12 -> 0.72: Top flap lifts open
@@ -283,7 +280,7 @@ def main():
             t_sides = ease_in_out_cubic(clamp01((p - 0.28) / 0.60))
             t_bot = ease_in_out_cubic(clamp01((p - 0.36) / 0.60))
 
-            canvas = interior_bg.convert("RGBA")
+            canvas = Image.new("RGBA", (TARGET_W, TARGET_H), (0, 0, 0, 0))
 
             # --- 1. Left & Right Flaps unfolding outward ---
             theta_s = t_sides * (math.pi * 0.56)
@@ -356,10 +353,10 @@ def main():
                         resized_seal,
                     )
 
-            frame_rgb = canvas.convert("RGB")
+            frame_out = canvas
 
         out_path = OUT_DIR / f"frame_{i:03d}.webp"
-        frame_rgb.save(out_path, "WEBP", quality=86, method=6)
+        frame_out.save(out_path, "WEBP", quality=86, method=6)
 
     total_kb = sum(p.stat().st_size for p in OUT_DIR.glob("frame_*.webp")) / 1024.0
     print(
